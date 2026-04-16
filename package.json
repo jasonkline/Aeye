@@ -1,0 +1,31 @@
+{
+  "name": "aeye",
+  "version": "0.1.0",
+  "description": "Always-on screen capture daemon for AI vision",
+  "type": "module",
+  "bin": {
+    "aeye": "./dist/cli.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "tsx src/cli.ts",
+    "build": "tsup src/cli.ts --format esm --target node22 --clean --banner.js '#!/usr/bin/env node'",
+    "start": "node dist/cli.js",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "node-screenshots": "^0.2.8",
+    "sharp": "^0.34.5"
+  },
+  "devDependencies": {
+    "@types/node": "^25.6.0",
+    "tsup": "^8.5.1",
+    "tsx": "^4.21.0",
+    "typescript": "^6.0.2"
+  }
+}
